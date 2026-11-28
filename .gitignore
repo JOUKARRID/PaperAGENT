@@ -1,0 +1,18 @@
+# Environnement et secrets
+.venv/
+.env
+
+# Données générées (cache, PDF, index, état, historique)
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Éditeur / système
+.vscode/
+.idea/
+.DS_Store
+# Documents personnels
+*.pdf
+next project.txt

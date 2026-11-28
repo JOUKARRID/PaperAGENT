@@ -1,0 +1,36 @@
+[
+  {"question": "What is the FedAvg algorithm, step by step?", "source": ["1602.05629v4"], "type": "factuelle"},
+  {"question": "What are the parameters C, E and B in FedAvg?", "source": ["1602.05629v4"], "type": "factuelle"},
+  {"question": "What term does FedProx add to the local objective?", "source": ["1812.06127v5"], "type": "factuelle"},
+  {"question": "What is the role of the mu parameter in FedProx?", "source": ["1812.06127v5"], "type": "factuelle"},
+  {"question": "How does SCAFFOLD use control variates to correct client drift?", "source": ["1910.06378v4"], "type": "factuelle"},
+  {"question": "Why does client drift occur with non-IID data?", "source": ["1910.06378v4"], "type": "factuelle"},
+  {"question": "How does the paper on overcoming forgetting handle non-IID data?", "source": ["1910.07796v1"], "type": "factuelle"},
+  {"question": "What is the loss-based weighting strategy for wireless networks?", "source": ["2608.07007v1"], "type": "factuelle"},
+  {"question": "How does BN-SCAFFOLD control batch normalization statistics?", "source": ["2410.03281v1"], "type": "factuelle"},
+  {"question": "What happens with partial client participation in federated learning?", "source": ["2506.02887v2"], "type": "factuelle"},
+
+  {"question": "How can a server combine models trained on different devices without collecting their data?", "source": ["1602.05629v4"], "type": "paraphrase"},
+  {"question": "Which approach limits how far local updates move away from the global model?", "source": ["1812.06127v5"], "type": "paraphrase"},
+  {"question": "How can heterogeneous clients be simulated so that a model adapts to new clients?", "source": ["2007.04806v1"], "type": "paraphrase"},
+  {"question": "How can a model avoid losing knowledge of some classes when clients have different label distributions?", "source": ["1910.07796v1"], "type": "paraphrase"},
+  {"question": "Which method lets participants with different features train asynchronously?", "source": ["2007.06081v1"], "type": "paraphrase"},
+
+  {"question": "What is FedSGD and how does it relate to FedAvg?", "source": ["1602.05629v4"], "type": "terme_exact"},
+  {"question": "How was MNIST partitioned to create a pathological non-IID setting in FedAvg experiments?", "source": ["1602.05629v4"], "type": "terme_exact"},
+  {"question": "What is a gamma-inexact solution in FedProx?", "source": ["1812.06127v5"], "type": "terme_exact"},
+  {"question": "What are the server and client control variates in SCAFFOLD?", "source": ["1910.06378v4"], "type": "terme_exact"},
+  {"question": "What is the edge of stability and how does it affect SCAFFOLD?", "source": ["2608.25873v1"], "type": "terme_exact"},
+  {"question": "What does extrapolation add to the convergence analysis of FedProx?", "source": ["2410.01410v1"], "type": "terme_exact"},
+  {"question": "How does the non-parametric view interpret FedAvg and FedProx?", "source": ["2106.15216v2"], "type": "terme_exact"},
+  {"question": "How can FedProx be augmented by minimizing convergence time?", "source": ["2406.00748v1"], "type": "terme_exact"},
+
+  {"question": "How do FedProx and SCAFFOLD differ in handling client drift?", "source": ["1812.06127v5", "1910.06378v4"], "type": "comparaison"},
+  {"question": "How does FedAvg differ from FedProx?", "source": ["1602.05629v4", "1812.06127v5"], "type": "comparaison"},
+  {"question": "What is the difference between SCAFFOLD and BN-SCAFFOLD?", "source": ["1910.06378v4", "2410.03281v1"], "type": "comparaison"},
+
+  {"question": "What is the capital of France?", "source": [], "type": "piege"},
+  {"question": "Who won the 2018 football world cup?", "source": [], "type": "piege"},
+  {"question": "What is the accuracy of FedAvg on ImageNet?", "source": [], "type": "piege"},
+  {"question": "How does FedAvg perform on the GLUE benchmark?", "source": [], "type": "piege"}
+]
