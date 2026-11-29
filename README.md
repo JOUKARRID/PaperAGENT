@@ -100,4 +100,4 @@ Observation : sur ce petit jeu de test, la recherche dense seule fait au moins a
 
 ## Auteur
 
-Mohammed Joukarrid, [lien LinkedIn] · Démo : [lien public] · Dépôt : [https://github.com/JOUKARRID/PaperAGENT.git]
+Mohammed Joukarrid, [www.linkedin.com/in/joukarrid-mohammed-915711355] · Dépôt : [https://github.com/JOUKARRID/PaperAGENT.git]
