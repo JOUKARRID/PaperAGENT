@@ -10,6 +10,7 @@ from src.agent.revue_filtree import construire_revue
 
 DOSSIER = "data/historique"
 os.makedirs(DOSSIER, exist_ok=True)
+MAX_RECHERCHES = 2   # par session (visiteur)
 
 
 def sauver(question, langue, revue):
@@ -33,6 +34,7 @@ def lister():
 
 st.set_page_config(page_title="Veille arXiv", layout="wide")
 st.title("Agent de veille scientifique (arXiv)")
+st.info("Revues générées automatiquement : elles peuvent contenir des erreurs. Vérifiez les sources.")
 
 # ---- Barre latérale : historique ----
 st.sidebar.header("Historique")
@@ -43,7 +45,6 @@ for chemin, item in historique:
     etiquette = f"{item['date']} - {item['question'][:35]}"
     if st.sidebar.button(etiquette, key=chemin):
         st.session_state["revue"] = item["revue"]
-        st.session_state["titre_revue"] = item["question"]
 
 # ---- Formulaire ----
 question = st.text_input(
@@ -52,14 +53,19 @@ question = st.text_input(
 )
 langue = st.radio("Langue de la revue", ["Français", "English"], horizontal=True)
 
-if st.button("Lancer", type="primary"):
-    with st.spinner("L'agent travaille (2 à 4 minutes)..."):
+if "nb_recherches" not in st.session_state:
+    st.session_state["nb_recherches"] = 0
+reste = MAX_RECHERCHES - st.session_state["nb_recherches"]
+st.caption(f"Recherches restantes pour cette session : {max(reste, 0)}")
+
+if st.button("Lancer", type="primary", disabled=reste <= 0):
+    st.session_state["nb_recherches"] += 1
+    with st.spinner("L'agent travaille (3 à 5 minutes la première fois)..."):
         etat = lancer_agent(question, langue)
         revue, _ = construire_revue(etat, langue)
     sauver(question, langue, revue)
     st.session_state["revue"] = revue
-    st.session_state["titre_revue"] = question
-    st.rerun()   # rafraîchit la barre latérale
+    st.rerun()
 
 # ---- Affichage ----
 if "revue" in st.session_state:
