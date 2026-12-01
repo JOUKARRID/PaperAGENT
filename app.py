@@ -10,7 +10,6 @@ from src.agent.revue_filtree import construire_revue
 
 DOSSIER = "data/historique"
 os.makedirs(DOSSIER, exist_ok=True)
-MAX_RECHERCHES = 2   # par session (visiteur)
 
 
 def sauver(question, langue, revue):
@@ -48,19 +47,13 @@ for chemin, item in historique:
 
 # ---- Formulaire ----
 question = st.text_input(
-    "Question de recherche",
+    "Question de recherche (en anglais de préférence)",
     "What federated learning methods handle non-IID data?",
 )
 langue = st.radio("Langue de la revue", ["Français", "English"], horizontal=True)
 
-if "nb_recherches" not in st.session_state:
-    st.session_state["nb_recherches"] = 0
-reste = MAX_RECHERCHES - st.session_state["nb_recherches"]
-st.caption(f"Recherches restantes pour cette session : {max(reste, 0)}")
-
-if st.button("Lancer", type="primary", disabled=reste <= 0):
-    st.session_state["nb_recherches"] += 1
-    with st.spinner("L'agent travaille (3 à 5 minutes la première fois)..."):
+if st.button("Lancer", type="primary"):
+    with st.spinner("L'agent travaille (plusieurs minutes la première fois)..."):
         etat = lancer_agent(question, langue)
         revue, _ = construire_revue(etat, langue)
     sauver(question, langue, revue)

@@ -20,39 +20,34 @@ Question de recherche
 
 Le LLM propose, le code contrôle : limites d'itérations, plafond de résultats arXiv, validation du JSON, vérification que chaque citation existe, sauvegarde de l'état pour reprendre après une panne.
 
-## Installation
+## Essayer le projet
+
+Prérequis : Python 3.10+ et une clé API Groq gratuite (console.groq.com).
 
 ```bash
+git clone https://github.com/JOUKARRID/PaperAGENT.git
+cd PaperAGENT
 python -m venv .venv
 .venv\Scripts\activate          # Linux/Mac : source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Copie `.env.example` vers `.env` et renseigne ta clé :
+Crée un fichier `.env` à la racine (copie de `.env.example`) :
 
 ```
 GROQ_API_KEY=ta_cle_ici
 GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Le LLM est appelé par une seule fonction (`src/rag/llm.py`, API compatible OpenAI) : changer de fournisseur ne demande de modifier que ce fichier.
-
-## Lancement
+Lance l'interface :
 
 ```bash
 streamlit run app.py
 ```
 
-Choisis la langue de la revue (français ou anglais), saisis la question et clique sur « Lancer ». La première recherche prend quelques minutes (téléchargement des PDF et calcul des embeddings). Les recherches passées sont dans la barre latérale.
+Choisis la langue, saisis une question de recherche (en anglais de préférence) et clique sur « Lancer ». La première recherche prend plusieurs minutes (téléchargement des PDF, calcul des embeddings, limites de débit du palier gratuit Groq). Les recherches suivantes sur le même sujet sont plus rapides grâce au cache.
 
-Autres commandes (depuis la racine du projet) :
-
-```bash
-python -m src.rag.rag              # RAG seul, questions d'exemple
-python -m src.agent.agent          # agent en ligne de commande
-python -m eval.run_eval            # Recall@k et MRR
-python -m eval.test_abstention     # questions pièges
-```
+Note : si la limite de débit gratuite te gêne, essaie `GROQ_MODEL=openai/gpt-oss-20b`. Si arXiv refuse temporairement les requêtes, attends quelques minutes et relance.
 
 ## Structure
 

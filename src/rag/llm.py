@@ -5,27 +5,14 @@ import time
 from dotenv import load_dotenv
 from openai import OpenAI, RateLimitError
 
-load_dotenv()  # lit .env en local
+load_dotenv()
 
 MAX_ESSAIS = 6
 
-
-def _lire(nom):
-    """Variable d'environnement (local) ou Secrets Streamlit (déploiement)."""
-    valeur = os.getenv(nom)
-    if valeur:
-        return valeur
-    try:
-        import streamlit as st
-        return st.secrets.get(nom)
-    except Exception:
-        return None
-
-
 client = OpenAI(
-    api_key=_lire("GROQ_API_KEY"),
+    api_key=os.getenv("GROQ_API_KEY"),
     base_url="https://api.groq.com/openai/v1",
-    max_retries=0,   # on gère nous-mêmes les nouvelles tentatives
+    max_retries=0,
 )
 
 
@@ -39,7 +26,7 @@ def appeler_llm(prompt):
     for essai in range(1, MAX_ESSAIS + 1):
         try:
             reponse = client.chat.completions.create(
-                model=_lire("GROQ_MODEL"),
+                model=os.getenv("GROQ_MODEL"),
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
             )
